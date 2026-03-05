@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AI Fashion — 400 ta Professional So'z Lu'g'ati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#06060f;--bg2:#0a0a18;
+  --g:rgba(255,255,255,0.05);--g2:rgba(255,255,255,0.09);--g3:rgba(255,255,255,0.13);
+  --rim:rgba(255,255,255,0.10);--rim2:rgba(255,255,255,0.18);--rim3:rgba(255,255,255,0.28);
+  --gold:#c8a86b;--gold2:#e6c98a;
+  --cr:#ede8d8;--cr2:rgba(237,232,216,0.6);--cr3:rgba(237,232,216,0.3);--cr4:rgba(237,232,216,0.12);
+  --red:#ff5555;--grn:#50ffa0;
+  --blur:blur(28px) saturate(160%);--blur2:blur(14px) saturate(140%);
+  --r:10px;--r2:16px;--r3:24px;
+  --fd:'Cormorant Garamond',serif;--fb:'DM Sans',sans-serif;--fm:'DM Mono',monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--cr);min-height:100vh;line-height:1.6}
+#amb{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 70% 50% at 10% 15%,rgba(200,168,107,.07) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 70% at 90% 80%,rgba(80,60,180,.05) 0%,transparent 60%)}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E")}
+
+/* ── LOCK ── */
+.lock{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:40px 20px;position:relative;z-index:1}
+.lock-box{
+  width:100%;max-width:400px;
+  background:var(--g);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid var(--rim2);border-radius:var(--r3);
+  padding:52px 44px;text-align:center;position:relative;overflow:hidden;
+  animation:fadeUp .5s var(--ease) both;
+}
+.lock-box::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);
+  width:260px;height:260px;background:radial-gradient(circle,rgba(200,168,107,.12),transparent 65%);pointer-events:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.l-ico{font-size:36px;display:block;margin-bottom:16px}
+.l-eye{font-family:var(--fm);font-size:8.5px;letter-spacing:.22em;color:var(--gold);opacity:.65;text-transform:uppercase;margin-bottom:7px}
+.l-title{font-family:var(--fd);font-size:30px;font-weight:600;color:var(--cr);line-height:1.2;margin-bottom:5px}
+.l-title em{font-style:italic;color:var(--gold)}
+.l-desc{font-size:12.5px;color:var(--cr3);margin-bottom:34px;line-height:1.5}
+.l-row{display:flex;gap:8px;margin-bottom:12px}
+.l-inp{
+  flex:1;background:rgba(255,255,255,.06);border:1px solid var(--rim2);border-radius:var(--r);
+  padding:13px 16px;font-size:22px;color:var(--cr);
+  font-family:var(--fm);letter-spacing:.3em;text-align:center;outline:none;
+  transition:border-color .18s,background .18s;
+}
+.l-inp:focus{border-color:var(--gold);background:rgba(200,168,107,.07)}
+.l-inp::placeholder{color:var(--cr4);letter-spacing:.1em;font-size:14px}
+.l-btn{
+  background:var(--gold);color:var(--bg);border:none;border-radius:var(--r);
+  padding:13px 20px;font-family:var(--fm);font-size:11px;font-weight:500;
+  letter-spacing:.08em;cursor:pointer;white-space:nowrap;transition:background .18s,transform .12s;
+}
+.l-btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.l-err{font-family:var(--fm);font-size:11px;color:var(--red);opacity:0;transition:opacity .2s;min-height:18px}
+.l-err.show{opacity:1}
+.l-shake{animation:shake .35s ease both}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+/* ── APP SHELL ── */
+#app{display:none;flex-direction:column;min-height:100vh;position:relative;z-index:1}
+
+/* ── HEADER ── */
+.hdr{
+  position:sticky;top:0;z-index:10;
+  background:rgba(6,6,15,.8);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border-bottom:1px solid var(--rim);
+}
+.hdr-top-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
+.hdr-inner{padding:18px 40px 16px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.hdr-brand{font-family:var(--fd);font-size:22px;font-weight:600;color:var(--cr);white-space:nowrap}
+.hdr-brand em{font-style:italic;color:var(--gold)}
+.hdr-count{font-family:var(--fm);font-size:10px;color:var(--cr3);white-space:nowrap;letter-spacing:.08em}
+.hdr-search{
+  flex:1;min-width:200px;max-width:380px;
+  background:rgba(0,0,0,.3);border:1px solid var(--rim);border-radius:var(--r);
+  padding:9px 14px 9px 36px;
+  font-size:13px;color:var(--cr);font-family:var(--fb);outline:none;
+  transition:border-color .18s;
+}
+.hdr-search:focus{border-color:rgba(200,168,107,.4)}
+.hdr-search::placeholder{color:var(--cr4)}
+.search-wrap{position:relative;flex:1;min-width:200px;max-width:380px}
+.search-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.35;pointer-events:none;font-size:13px}
+.view-btns{display:flex;gap:3px;background:rgba(0,0,0,.3);border:1px solid var(--rim);border-radius:var(--r);padding:3px;flex-shrink:0}
+.view-btn{
+  padding:6px 12px;border-radius:7px;border:none;background:none;
+  font-size:12px;color:var(--cr3);cursor:pointer;transition:all .15s;
+}
+.view-btn:hover{color:var(--cr)}
+.view-btn.on{background:var(--g3);color:var(--cr)}
+.back-link{
+  text-decoration:none;font-family:var(--fm);font-size:10px;
+  color:var(--cr3);letter-spacing:.1em;
+  border:1px solid var(--rim);border-radius:var(--r);
+  padding:6px 12px;transition:all .15s;white-space:nowrap;flex-shrink:0;
+}
+.back-link:hover{color:var(--cr);border-color:var(--rim2)}
+
+/* ── FILTERS ── */
+.filters{
+  padding:14px 40px;
+  background:rgba(6,6,15,.5);
+  border-bottom:1px solid var(--rim);
+  display:flex;flex-wrap:wrap;gap:5px;
+  scrollbar-width:none;
+}
+.filters::-webkit-scrollbar{display:none}
+.fpill{
+  padding:4px 13px;border-radius:100px;
+  border:1px solid var(--rim);background:var(--g);
+  font-size:11px;font-weight:500;color:var(--cr3);
+  cursor:pointer;transition:all .15s;white-space:nowrap;font-family:var(--fb);
+}
+.fpill:hover{border-color:var(--rim2);color:var(--cr2)}
+.fpill.on{background:rgba(200,168,107,.15);border-color:rgba(200,168,107,.4);color:var(--gold)}
+.fpill.taqiq.on{background:rgba(255,85,85,.12);border-color:rgba(255,85,85,.35);color:var(--red)}
+
+/* ── STATS BAR ── */
+.stats-bar{padding:10px 40px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--rim)}
+.stats-txt{font-family:var(--fm);font-size:10px;color:var(--cr3);letter-spacing:.06em}
+.stats-dot{color:var(--rim2)}
+
+/* ── GRID VIEW ── */
+#grid-view{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1px;background:var(--rim);
+  border:1px solid var(--rim);border-radius:var(--r2);
+  overflow:hidden;margin:0 40px 40px;
+}
+.g-card{
+  background:var(--bg2);padding:14px 16px;cursor:pointer;
+  transition:background .12s;position:relative;
+}
+.g-card:hover{background:rgba(20,20,36,1)}
+.g-card.tq{background:rgba(20,8,8,1)}
+.g-card.tq:hover{background:rgba(30,10,10,1)}
+.g-en{font-family:var(--fm);font-size:11px;font-weight:400;color:var(--cr);margin-bottom:4px;line-height:1.4}
+.g-card.tq .g-en{color:rgba(255,100,100,.9)}
+.g-uz{font-size:11px;color:var(--cr3);line-height:1.4}
+.g-kat{font-family:var(--fm);font-size:8.5px;color:var(--rim3);margin-top:7px;letter-spacing:.05em;opacity:.7}
+.g-card.copied::after{
+  content:'✓';position:absolute;top:8px;right:10px;
+  font-family:var(--fm);font-size:9px;color:var(--grn);
+}
+
+/* ── LIST VIEW ── */
+#list-view{margin:0 40px 40px}
+.l-row{
+  display:flex;align-items:baseline;gap:0;
+  padding:9px 18px;
+  background:rgba(10,10,24,0.6);
+  border-bottom:1px solid var(--rim);
+  cursor:pointer;transition:background .1s;
+}
+#list-view .l-row:first-child{border-radius:var(--r2) var(--r2) 0 0;border-top:1px solid var(--rim)}
+#list-view .l-row:last-child{border-radius:0 0 var(--r2) var(--r2)}
+.l-row:hover{background:rgba(20,20,40,0.8)}
+.l-row.tq{background:rgba(20,8,8,.6)}
+.l-row.tq:hover{background:rgba(28,10,10,.8)}
+.l-rn{font-family:var(--fm);font-size:9.5px;color:var(--cr4);min-width:36px;flex-shrink:0}
+.l-en{font-family:var(--fm);font-size:11.5px;font-weight:400;color:var(--cr);min-width:260px;flex-shrink:0;padding-right:20px;line-height:1.5}
+.l-row.tq .l-en{color:rgba(255,100,100,.85)}
+.l-uz{font-size:11.5px;color:var(--cr3);flex:1;line-height:1.5}
+.l-lkat{font-family:var(--fm);font-size:9px;color:var(--cr4);min-width:150px;text-align:right;flex-shrink:0;letter-spacing:.04em;opacity:.6}
+
+/* ── EMPTY ── */
+#empty{display:none;text-align:center;padding:80px 20px;color:var(--cr3)}
+.empty-ico{font-size:32px;margin-bottom:12px}
+.empty-h{font-family:var(--fd);font-size:18px;font-weight:600;color:var(--cr2);margin-bottom:5px}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:28px;right:28px;
+  background:var(--g3);backdrop-filter:var(--blur2);-webkit-backdrop-filter:var(--blur2);
+  border:1px solid var(--rim2);border-radius:10px;
+  padding:10px 18px;font-family:var(--fm);font-size:11px;color:var(--grn);
+  display:flex;align-items:center;gap:8px;
+  transform:translateY(20px);opacity:0;transition:all .3s var(--ease);pointer-events:none;z-index:999;
+}
+#toast.show{transform:none;opacity:1}
+
+@media(max-width:700px){
+  .hdr-inner,.filters,.stats-bar{padding-left:16px;padding-right:16px}
+  #grid-view{margin:0 16px 32px;grid-template-columns:1fr 1fr}
+  #list-view{margin:0 16px 32px}
+  .l-lkat{display:none}
+}
+</style>
+</head>
+<body>
+<div id="amb"></div>
+<div id="grain"></div>
+<div id="toast">✓ <span id="toast-msg">Nusxalandi</span></div>
+
+<!-- LOCK SCREEN -->
+<div id="lock-screen" class="lock">
+  <div class="lock-box" id="lock-box">
+    <span class="l-ico">📖</span>
+    <div class="l-eye">AI Fashion Guide · Lu'g'at</div>
+    <div class="l-title">400 ta <em>So'z</em></div>
+    <div class="l-desc">Professional AI Fashion So'z Bazasi<br/>Kirish uchun parolingizni kiriting</div>
+    <div class="l-row">
+      <input class="l-inp" type="password" id="lugat-inp" placeholder="· · · ·"
+        maxlength="10" autocomplete="off"
+        onkeydown="if(event.key==='Enter')tryLugatUnlock()"/>
+      <button class="l-btn" onclick="tryLugatUnlock()">KIRISH →</button>
+    </div>
+    <div class="l-err" id="lugat-err">Noto'g'ri parol. Qayta urinib ko'ring.</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header class="hdr">
+    <div class="hdr-top-line"></div>
+    <div class="hdr-inner">
+      <div class="hdr-brand">400 ta <em>So'z</em></div>
+      <span class="hdr-count" id="result-count"></span>
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input class="hdr-search" id="search" placeholder="Inglizcha yoki o'zbekcha qidiring..." oninput="renderResults()"/>
+      </div>
+      <div class="view-btns">
+        <button class="view-btn on" id="vbtn-grid" onclick="setView('grid')">⊞</button>
+        <button class="view-btn" id="vbtn-list" onclick="setView('list')">☰</button>
+      </div>
+      <a class="back-link" href="index.html">← Qo'llanma</a>
+    </div>
+  </header>
+
+  <div class="filters" id="filters"></div>
+  <div class="stats-bar">
+    <span class="stats-txt" id="stats-txt"></span>
+    <span class="stats-dot">·</span>
+    <span class="stats-txt">Bosing — inglizcha nusxalanadi</span>
+  </div>
+
+  <div id="grid-view"></div>
+  <div id="list-view" style="display:none"></div>
+  <div id="empty">
+    <div class="empty-ico">🔎</div>
+    <div class="empty-h">Hech narsa topilmadi</div>
+    <p style="font-size:12px">Boshqa kalit so'z bilan qidiring</p>
+  </div>
+</div>
+
+<script>
+const LUGAT_PAROL = '9989';
+
+const LUGAT = [
+  // ── FOTOGRAFIK USLUB (25) ────────────────────────────────────────
+  { id:1,   kat:"Fotografik Uslub",   en:"beauty campaign aesthetic",               uz:"go'zallik kampaniyasi estetikasi" },
+  { id:2,   kat:"Fotografik Uslub",   en:"luxury editorial photography",             uz:"hashamatli editorial fotografiya" },
+  { id:3,   kat:"Fotografik Uslub",   en:"hyperrealistic",                           uz:"giperrealistik" },
+  { id:4,   kat:"Fotografik Uslub",   en:"photo-realistic",                          uz:"fotorealistik" },
+  { id:5,   kat:"Fotografik Uslub",   en:"true-to-life rendering",                   uz:"hayotiy rendering" },
+  { id:6,   kat:"Fotografik Uslub",   en:"high-fidelity photographic realism",       uz:"yuqori aniqlikli fotografik realizm" },
+  { id:7,   kat:"Fotografik Uslub",   en:"natural beauty-focused styling",            uz:"tabiiy go'zallikka yo'naltirilgan uslub" },
+  { id:8,   kat:"Fotografik Uslub",   en:"clean high-end portrait",                  uz:"toza yuqori sifatli portret" },
+  { id:9,   kat:"Fotografik Uslub",   en:"minimalist beauty aesthetic",               uz:"minimalist go'zallik estetikasi" },
+  { id:10,  kat:"Fotografik Uslub",   en:"cinematic clarity",                        uz:"sinematik aniqlik" },
+  { id:11,  kat:"Fotografik Uslub",   en:"premium editorial finish",                  uz:"premium editorial pardoz" },
+  { id:12,  kat:"Fotografik Uslub",   en:"professional studio capture",               uz:"professional studiya surati" },
+  { id:13,  kat:"Fotografik Uslub",   en:"Vogue editorial aesthetic",                 uz:"Vogue editorial estetikasi" },
+  { id:14,  kat:"Fotografik Uslub",   en:"8K studio-grade cinematic realism",         uz:"8K studiya darajasidagi sinematik realizm" },
+  { id:15,  kat:"Fotografik Uslub",   en:"editorial yet authentic UGC style",         uz:"editorial, lekin autentik UGC uslubi" },
+  { id:16,  kat:"Fotografik Uslub",   en:"magazine-grade photography",                uz:"jurnal darajasidagi fotografiya" },
+  { id:17,  kat:"Fotografik Uslub",   en:"candid documentary style",                  uz:"spontan hujjatli uslub" },
+  { id:18,  kat:"Fotografik Uslub",   en:"fashion catalog precision",                 uz:"moda katalogi aniqligi" },
+  { id:19,  kat:"Fotografik Uslub",   en:"intimate portrait photography",             uz:"intim portret fotografiyasi" },
+  { id:20,  kat:"Fotografik Uslub",   en:"commercial photography aesthetic",          uz:"tijorat fotografiyasi estetikasi" },
+  { id:21,  kat:"Fotografik Uslub",   en:"artistic editorial vision",                 uz:"badiiy editorial ko'rinish" },
+  { id:22,  kat:"Fotografik Uslub",   en:"lifestyle photography",                     uz:"hayot tarzi fotografiyasi" },
+  { id:23,  kat:"Fotografik Uslub",   en:"street photography aesthetic",              uz:"ko'cha fotografiyasi estetikasi" },
+  { id:24,  kat:"Fotografik Uslub",   en:"high fashion photography",                  uz:"yuqori moda fotografiyasi" },
+  { id:25,  kat:"Fotografik Uslub",   en:"monochrome editorial style",                uz:"monoxrom editorial uslubi" },
+
+  // ── TERI VA MIKRO-DETAL (20) ─────────────────────────────────────
+  { id:26,  kat:"Teri va Mikro-Detal", en:"hyper-realistic skin texture",             uz:"giperrealistik teri teksturasi" },
+  { id:27,  kat:"Teri va Mikro-Detal", en:"natural skin pores",                        uz:"tabiiy teri g'ovaklari" },
+  { id:28,  kat:"Teri va Mikro-Detal", en:"visible micro-texture",                     uz:"ko'rinadigan mikro-tekstura" },
+  { id:29,  kat:"Teri va Mikro-Detal", en:"subtle peach fuzz on cheeks",               uz:"yonoqlardagi nozik tuk" },
+  { id:30,  kat:"Teri va Mikro-Detal", en:"realistic epidermal grain",                 uz:"realistik epidermal don" },
+  { id:31,  kat:"Teri va Mikro-Detal", en:"faint freckles",                            uz:"xira çil" },
+  { id:32,  kat:"Teri va Mikro-Detal", en:"true-to-skin color calibration",            uz:"teriga mos rang kalibrovkasi" },
+  { id:33,  kat:"Teri va Mikro-Detal", en:"delicate natural oil sheen",                uz:"nozik tabiiy moy porlashi" },
+  { id:34,  kat:"Teri va Mikro-Detal", en:"authentic skin hydration",                  uz:"autentik teri nami" },
+  { id:35,  kat:"Teri va Mikro-Detal", en:"micro-wrinkles and expression lines",       uz:"mikro-ajinlar va ifoda chiziqlari" },
+  { id:36,  kat:"Teri va Mikro-Detal", en:"slight natural imperfections",              uz:"nozik tabiiy nuqsonlar" },
+  { id:37,  kat:"Teri va Mikro-Detal", en:"authentic unretouched appearance",          uz:"retushlenmagan autentik ko'rinish" },
+  { id:38,  kat:"Teri va Mikro-Detal", en:"matte natural skin",                        uz:"mat tabiiy teri" },
+  { id:39,  kat:"Teri va Mikro-Detal", en:"luminous complexion",                       uz:"nurli teri toni" },
+  { id:40,  kat:"Teri va Mikro-Detal", en:"dewy skin texture",                         uz:"shudring singari teri" },
+  { id:41,  kat:"Teri va Mikro-Detal", en:"bronzed skin with soft freckles",           uz:"bronzlangan teri va mayin çillar" },
+  { id:42,  kat:"Teri va Mikro-Detal", en:"translucent skin layers",                   uz:"shaffof teri qatlamlari" },
+  { id:43,  kat:"Teri va Mikro-Detal", en:"warm skin undertone",                       uz:"issiq teri ostki toni" },
+  { id:44,  kat:"Teri va Mikro-Detal", en:"cool porcelain skin tone",                  uz:"sovuq porselan teri toni" },
+  { id:45,  kat:"Teri va Mikro-Detal", en:"subtle natural unevenness",                 uz:"nozik tabiiy notekislik" },
+
+  // ── KAMERA VA OPTIKA (25) ────────────────────────────────────────
+  { id:46,  kat:"Kamera va Optika",    en:"shot with 85mm lens",                       uz:"85mm linza bilan suratga olingan" },
+  { id:47,  kat:"Kamera va Optika",    en:"shallow depth of field",                    uz:"sayoz chuqurlik maydoni" },
+  { id:48,  kat:"Kamera va Optika",    en:"crisp optical clarity",                     uz:"aniq optik ravonlik" },
+  { id:49,  kat:"Kamera va Optika",    en:"edge-to-edge sharpness",                    uz:"chetdan-chetga o'tkirlik" },
+  { id:50,  kat:"Kamera va Optika",    en:"full-frame sensor quality",                 uz:"to'liq kadr sensor sifati" },
+  { id:51,  kat:"Kamera va Optika",    en:"DSLR camera quality",                       uz:"DSLR kamera sifati" },
+  { id:52,  kat:"Kamera va Optika",    en:"ultra-detailed portrait capture",           uz:"ultra-batafsil portret" },
+  { id:53,  kat:"Kamera va Optika",    en:"sharp focus",                               uz:"o'tkir fokus" },
+  { id:54,  kat:"Kamera va Optika",    en:"50mm fashion lens perspective",             uz:"50mm moda linzasi perspektivi" },
+  { id:55,  kat:"Kamera va Optika",    en:"fisheye-lens perspective",                  uz:"baliqko'z linza perspektivi" },
+  { id:56,  kat:"Kamera va Optika",    en:"dramatic high-angle perspective",           uz:"dramatik yuqoridan burchak" },
+  { id:57,  kat:"Kamera va Optika",    en:"low-angle wide perspective",                uz:"pastdan keng burchak" },
+  { id:58,  kat:"Kamera va Optika",    en:"handheld cinematic motion",                 uz:"qo'lda sinematik harakat" },
+  { id:59,  kat:"Kamera va Optika",    en:"telephoto compression",                     uz:"telefoto siqilishi" },
+  { id:60,  kat:"Kamera va Optika",    en:"macro close-up detail",                     uz:"makro yaqin ko'rinish detali" },
+  { id:61,  kat:"Kamera va Optika",    en:"bokeh background blur",                     uz:"bokeh fon xiraligi" },
+  { id:62,  kat:"Kamera va Optika",    en:"tilt-shift photography",                    uz:"tilt-shift fotografiyasi" },
+  { id:63,  kat:"Kamera va Optika",    en:"overhead bird's-eye view",                  uz:"yuqoridan qushning ko'zi" },
+  { id:64,  kat:"Kamera va Optika",    en:"point-of-view (POV) shot",                  uz:"ko'z nuqtasi (POV) kadri" },
+  { id:65,  kat:"Kamera va Optika",    en:"cinematic 2.35:1 aspect ratio",             uz:"sinematik 2.35:1 nisbat" },
+  { id:66,  kat:"Kamera va Optika",    en:"lens flare effect",                         uz:"linza yarqilash effekti" },
+  { id:67,  kat:"Kamera va Optika",    en:"smooth tonal gradients",                    uz:"silliq tonal gradiyentlar" },
+  { id:68,  kat:"Kamera va Optika",    en:"lifelike contrast and depth",               uz:"hayotiy kontrast va chuqurlik" },
+  { id:69,  kat:"Kamera va Optika",    en:"wide-angle distortion",                     uz:"keng burchak buzilishi" },
+  { id:70,  kat:"Kamera va Optika",    en:"precise autofocus",                         uz:"aniq avtofokus" },
+
+  // ── YORUG'LIK VA ATMOSFERA (30) ──────────────────────────────────
+  { id:71,  kat:"Yorug'lik",           en:"golden hour glow",                          uz:"oltin soat porlashi" },
+  { id:72,  kat:"Yorug'lik",           en:"diffused daylight",                         uz:"diffuz kunduzgi yorug'lik" },
+  { id:73,  kat:"Yorug'lik",           en:"soft ambient studio softbox",               uz:"yumshoq ambient studiya softboksi" },
+  { id:74,  kat:"Yorug'lik",           en:"warm natural contrast",                     uz:"issiq tabiiy kontrast" },
+  { id:75,  kat:"Yorug'lik",           en:"volumetric light",                          uz:"hajmli yorug'lik" },
+  { id:76,  kat:"Yorug'lik",           en:"soft sidelight",                            uz:"yumshoq yon yorug'lik" },
+  { id:77,  kat:"Yorug'lik",           en:"realistic highlights",                      uz:"realistik yorug' nuqtalar" },
+  { id:78,  kat:"Yorug'lik",           en:"balanced shadow-to-light transitions",      uz:"soya-yorug'lik muvozanati" },
+  { id:79,  kat:"Yorug'lik",           en:"blue hour cool atmospheric",                uz:"ko'k soat sovuq atmosferasi" },
+  { id:80,  kat:"Yorug'lik",           en:"dappled light through leaves",              uz:"barglar orasidan tushgan nuqtali yorug'lik" },
+  { id:81,  kat:"Yorug'lik",           en:"window light diffused",                     uz:"derazadan diffuz yorug'lik" },
+  { id:82,  kat:"Yorug'lik",           en:"rim light",                                 uz:"chet yorug'ligi" },
+  { id:83,  kat:"Yorug'lik",           en:"overcast soft shadowless",                  uz:"bulutli, soyadiz yumshoq" },
+  { id:84,  kat:"Yorug'lik",           en:"twilight ambient light",                    uz:"alachakarlik ambient yorug'ligi" },
+  { id:85,  kat:"Yorug'lik",           en:"warm amber and cool blue highlights",       uz:"issiq kahrabo va sovuq ko'k yorug' nuqtalar" },
+  { id:86,  kat:"Yorug'lik",           en:"cool cyan light with warm amber reflection",uz:"sovuq ko'kish yorug' va issiq kahrabo aksi" },
+  { id:87,  kat:"Yorug'lik",           en:"direct and clean lighting",                 uz:"to'g'ridan-to'g'ri va toza yorug'lik" },
+  { id:88,  kat:"Yorug'lik",           en:"harsh on-camera flash",                     uz:"qattiq kamera fleshi" },
+  { id:89,  kat:"Yorug'lik",           en:"high-key bright lighting",                  uz:"yuqori kalit yorug' yoritish" },
+  { id:90,  kat:"Yorug'lik",           en:"low-key moody lighting",                    uz:"past kalit kayfiyatli yoritish" },
+  { id:91,  kat:"Yorug'lik",           en:"backlit silhouette glow",                   uz:"orqa yorug'likda siluet porlashi" },
+  { id:92,  kat:"Yorug'lik",           en:"candlelight warm flicker",                  uz:"shamning issiq miltirashi" },
+  { id:93,  kat:"Yorug'lik",           en:"neon reflections on wet surface",           uz:"ho'l yuzada neon akslari" },
+  { id:94,  kat:"Yorug'lik",           en:"morning mist atmospheric haze",             uz:"ertalabki tuman atmosfera xirasi" },
+  { id:95,  kat:"Yorug'lik",           en:"dramatic spotlight isolation",              uz:"dramatik spotlayt ajratish" },
+  { id:96,  kat:"Yorug'lik",           en:"natural bounce light",                      uz:"tabiiy aks etgan yorug'lik" },
+  { id:97,  kat:"Yorug'lik",           en:"golden backlight halo",                     uz:"oltin orqa yorug'lik halqasi" },
+  { id:98,  kat:"Yorug'lik",           en:"studio three-point lighting",               uz:"uch nuqtali studiya yoritish" },
+  { id:99,  kat:"Yorug'lik",           en:"cinematic color grading",                   uz:"sinematik rang greydingi" },
+  { id:100, kat:"Yorug'lik",           en:"gentle radiance across facial contours",    uz:"yuz konturlari bo'ylab nozik porlash" },
+
+  // ── HARAKAT VA VIDEO (20) ────────────────────────────────────────
+  { id:101, kat:"Harakat va Video",    en:"120fps slow motion",                        uz:"120fps sekin harakat" },
+  { id:102, kat:"Harakat va Video",    en:"cinematic handheld motion",                 uz:"qo'lda sinematik harakat" },
+  { id:103, kat:"Harakat va Video",    en:"dolly-in steady glide",                     uz:"dolly-in silliq suzish" },
+  { id:104, kat:"Harakat va Video",    en:"smooth slow tilt",                          uz:"silliq sekin tilt" },
+  { id:105, kat:"Harakat va Video",    en:"aerial pan",                                uz:"havoda pan" },
+  { id:106, kat:"Harakat va Video",    en:"orbit around subject",                      uz:"mavzu atrofida orbit" },
+  { id:107, kat:"Harakat va Video",    en:"natural fabric movement",                   uz:"matoning tabiiy harakati" },
+  { id:108, kat:"Harakat va Video",    en:"realistic walking dynamics",                uz:"realistik yurish dinamikasi" },
+  { id:109, kat:"Harakat va Video",    en:"authentic hand gestures",                   uz:"autentik qo'l imo-ishoralari" },
+  { id:110, kat:"Harakat va Video",    en:"push-in reveal",                            uz:"push-in ochilishi" },
+  { id:111, kat:"Harakat va Video",    en:"whip transition",                           uz:"tezkor o'tish" },
+  { id:112, kat:"Harakat va Video",    en:"drone orbit around flowing gown",           uz:"oqib tushayotgan ko'ylak atrofida dron orbit" },
+  { id:113, kat:"Harakat va Video",    en:"camera follows from behind at hip level",   uz:"kamera orqadan bel darajasida kuzatadi" },
+  { id:114, kat:"Harakat va Video",    en:"hair flowing in wind slow-motion",          uz:"shamolda suzayotgan soch — sekin harakat" },
+  { id:115, kat:"Harakat va Video",    en:"fabric swirl and billow",                   uz:"matoning aylantirish va puflanishi" },
+  { id:116, kat:"Harakat va Video",    en:"confident catwalk stride",                  uz:"ishonchli podium yurishi" },
+  { id:117, kat:"Harakat va Video",    en:"spinning outfit reveal",                    uz:"aylanib kiyim ochilishi" },
+  { id:118, kat:"Harakat va Video",    en:"seamless loop animation",                   uz:"uzluksiz loop animatsiya" },
+  { id:119, kat:"Harakat va Video",    en:"beat drop visual sync",                     uz:"beat zarbi vizual sinxronlash" },
+  { id:120, kat:"Harakat va Video",    en:"slow pull-back reveal",                     uz:"sekin orqaga tortib ochish" },
+
+  // ── TEKSTURA VA MATERIAL (25) ────────────────────────────────────
+  { id:121, kat:"Tekstura va Material",en:"weave grain",                               uz:"to'qimacha donasi" },
+  { id:122, kat:"Tekstura va Material",en:"volumetric micro-shadowing",                uz:"hajmli mikro-soyalash" },
+  { id:123, kat:"Tekstura va Material",en:"realistic light scattering",                uz:"realistik yorug'lik tarqalishi" },
+  { id:124, kat:"Tekstura va Material",en:"leather texture depth",                     uz:"charm teksturasi chuqurligi" },
+  { id:125, kat:"Tekstura va Material",en:"metal hardware reflection",                 uz:"metall armatura aksi" },
+  { id:126, kat:"Tekstura va Material",en:"stitching detail visible",                  uz:"ko'rinadigan tikish detali" },
+  { id:127, kat:"Tekstura va Material",en:"vegan leather fine grain",                  uz:"vegan charm nozik donasi" },
+  { id:128, kat:"Tekstura va Material",en:"lifelike specular reflections",             uz:"hayotiy specular akslari" },
+  { id:129, kat:"Tekstura va Material",en:"surface tactile realism",                   uz:"yuzaning taktil realizmi" },
+  { id:130, kat:"Tekstura va Material",en:"high-fidelity material render",             uz:"yuqori aniqlikli material rendering" },
+  { id:131, kat:"Tekstura va Material",en:"latex smooth reflections",                  uz:"lateksning silliq akslari" },
+  { id:132, kat:"Tekstura va Material",en:"satin fabric ripples",                      uz:"atlas matoning to'lqinlari" },
+  { id:133, kat:"Tekstura va Material",en:"ribbed knit texture",                       uz:"qovurg'ali to'qima teksturasi" },
+  { id:134, kat:"Tekstura va Material",en:"glossy stretch material",                   uz:"parlamoq elastik material" },
+  { id:135, kat:"Tekstura va Material",en:"raw denim texture",                         uz:"xom denim teksturasi" },
+  { id:136, kat:"Tekstura va Material",en:"sheer chiffon translucency",                uz:"ingichka shiffon shaffofligi" },
+  { id:137, kat:"Tekstura va Material",en:"velvet pile and sheen",                     uz:"baxmal tupi va porlashi" },
+  { id:138, kat:"Tekstura va Material",en:"sequin light scatter",                      uz:"payetka yorug'lik tarqalishi" },
+  { id:139, kat:"Tekstura va Material",en:"silk flow and lustre",                      uz:"ipak oqishi va jilosi" },
+  { id:140, kat:"Tekstura va Material",en:"cashmere softness render",                  uz:"kashmir yumshoqlik rendering" },
+  { id:141, kat:"Tekstura va Material",en:"metallic foil sheen",                       uz:"metall folga porlashi" },
+  { id:142, kat:"Tekstura va Material",en:"tweed woven detail",                        uz:"tvid to'qilgan detali" },
+  { id:143, kat:"Tekstura va Material",en:"linen drape and wrinkle",                   uz:"zigir mato osiltirish va ajinlari" },
+  { id:144, kat:"Tekstura va Material",en:"realistic gloss and highlights",            uz:"realistik parlamoq va yorug' nuqtalar" },
+  { id:145, kat:"Tekstura va Material",en:"fabric movement natural",                   uz:"matoning tabiiy harakati" },
+
+  // ── KAYFIYAT VA TON (20) ─────────────────────────────────────────
+  { id:146, kat:"Kayfiyat va Ton",     en:"empowered and ethereal",                    uz:"kuchli va efirli" },
+  { id:147, kat:"Kayfiyat va Ton",     en:"confident sustainable transformative",      uz:"ishonchli, barqaror, transformatsion" },
+  { id:148, kat:"Kayfiyat va Ton",     en:"effortless chic vibe",                      uz:"harakatsiz chic kayfiyati" },
+  { id:149, kat:"Kayfiyat va Ton",     en:"warm authentic UGC energy",                 uz:"issiq autentik UGC energiyasi" },
+  { id:150, kat:"Kayfiyat va Ton",     en:"luxury cinematic tone",                     uz:"hashamatli sinematik ohang" },
+  { id:151, kat:"Kayfiyat va Ton",     en:"editorial yet intimate",                    uz:"editorial, lekin intim" },
+  { id:152, kat:"Kayfiyat va Ton",     en:"soft morning freshness",                    uz:"ertalabki yumshoq yangilik" },
+  { id:153, kat:"Kayfiyat va Ton",     en:"joyful and approachable",                   uz:"quvnoq va yaqinlashuvchan" },
+  { id:154, kat:"Kayfiyat va Ton",     en:"minimal elegant atmosphere",                uz:"minimal nafis atmosfera" },
+  { id:155, kat:"Kayfiyat va Ton",     en:"quiet confident composure",                 uz:"sokin ishonchli muloyimlik" },
+  { id:156, kat:"Kayfiyat va Ton",     en:"playful lightness",                         uz:"o'ynoqi yengillik" },
+  { id:157, kat:"Kayfiyat va Ton",     en:"cyber-chic quietly powerful",               uz:"kibersik va sokin kuchli" },
+  { id:158, kat:"Kayfiyat va Ton",     en:"Y2K revival energy",                        uz:"Y2K qayta tug'ilish energiyasi" },
+  { id:159, kat:"Kayfiyat va Ton",     en:"dreamy and surreal atmosphere",             uz:"tush kabi syurrealistik atmosfera" },
+  { id:160, kat:"Kayfiyat va Ton",     en:"raw and unfiltered energy",                 uz:"xom va filtrsiz energiya" },
+  { id:161, kat:"Kayfiyat va Ton",     en:"timeless classic refinement",               uz:"abadiy klassik nafislik" },
+  { id:162, kat:"Kayfiyat va Ton",     en:"rebellious punk attitude",                  uz:"isyonkor punk munosabati" },
+  { id:163, kat:"Kayfiyat va Ton",     en:"serene contemplative mood",                 uz:"sokin mulohazali kayfiyat" },
+  { id:164, kat:"Kayfiyat va Ton",     en:"underground nightlife editorial",           uz:"underground tungi hayot editorial" },
+  { id:165, kat:"Kayfiyat va Ton",     en:"street-style spontaneous",                  uz:"ko'cha uslubi, spontan" },
+
+  // ── USLUB ESTETIKASI (20) ────────────────────────────────────────
+  { id:166, kat:"Uslub Estetikasi",    en:"futuristic minimalism",                     uz:"futuristik minimalizm" },
+  { id:167, kat:"Uslub Estetikasi",    en:"retro glam",                                uz:"retro glamur" },
+  { id:168, kat:"Uslub Estetikasi",    en:"digital couture",                           uz:"raqamli kutyur" },
+  { id:169, kat:"Uslub Estetikasi",    en:"upcycled techwear",                         uz:"qayta ishlangan texnik kiyim" },
+  { id:170, kat:"Uslub Estetikasi",    en:"cyberpunk sophistication",                  uz:"kiberpunk sophisticated uslubi" },
+  { id:171, kat:"Uslub Estetikasi",    en:"modern haute couture minimalism",           uz:"zamonaviy yuqori moda minimalizmii" },
+  { id:172, kat:"Uslub Estetikasi",    en:"1990s couture shoot",                       uz:"1990-yillar kutyur surati" },
+  { id:173, kat:"Uslub Estetikasi",    en:"avant-garde editorial",                     uz:"avant-garde editorial" },
+  { id:174, kat:"Uslub Estetikasi",    en:"Y2K-futurist aesthetic",                    uz:"Y2K-futuristik estetika" },
+  { id:175, kat:"Uslub Estetikasi",    en:"cyber-baroque fusion",                      uz:"kiberbarokko qo'shilmasi" },
+  { id:176, kat:"Uslub Estetikasi",    en:"contemporary street style",                 uz:"zamonaviy ko'cha uslubi" },
+  { id:177, kat:"Uslub Estetikasi",    en:"Parisian editorial sophistication",         uz:"Parij editorial zarafaligi" },
+  { id:178, kat:"Uslub Estetikasi",    en:"dark academia aesthetic",                   uz:"qorong'i akademiya estetikasi" },
+  { id:179, kat:"Uslub Estetikasi",    en:"old money understated elegance",            uz:"eski pul nozik nafisligi" },
+  { id:180, kat:"Uslub Estetikasi",    en:"maximalist print clash",                    uz:"maksimalistik naqsh to'qnashuvi" },
+  { id:181, kat:"Uslub Estetikasi",    en:"brutalist fashion editorial",               uz:"brutalist moda editorial" },
+  { id:182, kat:"Uslub Estetikasi",    en:"art deco geometric precision",              uz:"art deko geometrik aniqligi" },
+  { id:183, kat:"Uslub Estetikasi",    en:"Japanese wabi-sabi imperfection",           uz:"Yapon wabi-sabi nokomilligi" },
+  { id:184, kat:"Uslub Estetikasi",    en:"Scandinavian clean minimalism",             uz:"Skandinaviya toza minimalizmi" },
+  { id:185, kat:"Uslub Estetikasi",    en:"cottagecore soft romantic",                 uz:"qishloq uyi yumshoq romantikasi" },
+
+  // ── KOMPOZITSIYA VA FREYMING (15) ────────────────────────────────
+  { id:186, kat:"Kompozitsiya",        en:"rule of thirds composition",                uz:"uchliklar qoidasi kompozitsiyasi" },
+  { id:187, kat:"Kompozitsiya",        en:"golden ratio framing",                      uz:"oltin nisbat freymi" },
+  { id:188, kat:"Kompozitsiya",        en:"centered symmetrical portrait",             uz:"markazlashtirilgan simmetrik portret" },
+  { id:189, kat:"Kompozitsiya",        en:"dynamic diagonal composition",              uz:"dinamik diagonal kompozitsiya" },
+  { id:190, kat:"Kompozitsiya",        en:"negative space minimalism",                 uz:"salbiy bo'shliq minimalizmii" },
+  { id:191, kat:"Kompozitsiya",        en:"layered depth composition",                 uz:"qatlamli chuqurlik kompozitsiyasi" },
+  { id:192, kat:"Kompozitsiya",        en:"full-body fashion shot",                    uz:"to'liq tana moda surati" },
+  { id:193, kat:"Kompozitsiya",        en:"tight headshot beauty portrait",            uz:"yaqin bosh surati go'zallik portreti" },
+  { id:194, kat:"Kompozitsiya",        en:"three-quarter view",                        uz:"uch choraklik ko'rinish" },
+  { id:195, kat:"Kompozitsiya",        en:"side profile silhouette",                   uz:"yon profil silueti" },
+  { id:196, kat:"Kompozitsiya",        en:"overhead flat lay",                         uz:"tepadan yassi joylashuv" },
+  { id:197, kat:"Kompozitsiya",        en:"environmental portrait in context",         uz:"muhit ichida portret" },
+  { id:198, kat:"Kompozitsiya",        en:"product hero shot",                         uz:"mahsulot qahramon surati" },
+  { id:199, kat:"Kompozitsiya",        en:"worm's eye upward perspective",             uz:"pastdan yuqoriga perspektiv" },
+  { id:200, kat:"Kompozitsiya",        en:"fashion editorial spread layout",           uz:"moda editorial keng tarqalishi" },
+
+  // ── RANG VA TON (15) ─────────────────────────────────────────────
+  { id:201, kat:"Rang va Ton",         en:"muted earth tones palette",                 uz:"so'niq tuproq tonlari palittrasi" },
+  { id:202, kat:"Rang va Ton",         en:"warm ivory and cream tones",                uz:"issiq fil suyagi va qaymoq tonlari" },
+  { id:203, kat:"Rang va Ton",         en:"cool desaturated color grading",            uz:"sovuq to'yinmagan rang greydingi" },
+  { id:204, kat:"Rang va Ton",         en:"high contrast black and white",             uz:"yuqori kontrastli qora-oq" },
+  { id:205, kat:"Rang va Ton",         en:"pastel soft gradient",                      uz:"pastel yumshoq gradiyent" },
+  { id:206, kat:"Rang va Ton",         en:"vibrant saturated color pop",               uz:"yorqin to'yingan rang portlashi" },
+  { id:207, kat:"Rang va Ton",         en:"monochromatic tonal study",                 uz:"monoxromatik tonal tadqiqot" },
+  { id:208, kat:"Rang va Ton",         en:"split toning warm shadows cool highlights", uz:"ajratilgan tonlash — issiq soya, sovuq yorug'" },
+  { id:209, kat:"Rang va Ton",         en:"neon accent on dark background",            uz:"qorong'i fonda neon aksent" },
+  { id:210, kat:"Rang va Ton",         en:"natural film grain color",                  uz:"tabiiy film donasi rangi" },
+  { id:211, kat:"Rang va Ton",         en:"emerald and gold luxury palette",           uz:"zumrad va oltin hashamat palittrasi" },
+  { id:212, kat:"Rang va Ton",         en:"sun-bleached faded colors",                 uz:"quyoshda oqargan so'ngan ranglar" },
+  { id:213, kat:"Rang va Ton",         en:"rich jewel tone palette",                   uz:"boy qimmatbaho tosh tonlari" },
+  { id:214, kat:"Rang va Ton",         en:"sepia and vintage toning",                  uz:"sepiya va vintage tonlash" },
+  { id:215, kat:"Rang va Ton",         en:"digital cyan and magenta shift",            uz:"raqamli ko'kish va qizil-binafsha siljish" },
+
+  // ── GO'ZALLIK VA MAKIYAJ (20) ────────────────────────────────────
+  { id:216, kat:"Go'zallik va Makiyaj",en:"bold terracotta eyeshadow",                 uz:"jasur terrakota ko'z soyasi" },
+  { id:217, kat:"Go'zallik va Makiyaj",en:"glossy dark burgundy lips",                 uz:"porlamoqli to'q burgundiya lablari" },
+  { id:218, kat:"Go'zallik va Makiyaj",en:"sharp extended cat-eye liner",              uz:"o'tkir uzaytirilgan mushuk ko'z chizig'i" },
+  { id:219, kat:"Go'zallik va Makiyaj",en:"frosted bleached eyebrows",                 uz:"muzlatilgan oqartirilgan qoshlar" },
+  { id:220, kat:"Go'zallik va Makiyaj",en:"geometric eyeliner art",                    uz:"geometrik ko'z liner san'ati" },
+  { id:221, kat:"Go'zallik va Makiyaj",en:"metallic ombre lips",                       uz:"metall ombre lablari" },
+  { id:222, kat:"Go'zallik va Makiyaj",en:"radiant highlighter on cheekbones",         uz:"yonoqlarda nurli highlighter" },
+  { id:223, kat:"Go'zallik va Makiyaj",en:"sculptural contouring",                     uz:"haykalsimon konturing" },
+  { id:224, kat:"Go'zallik va Makiyaj",en:"natural no-makeup makeup",                  uz:"tabiiy makyajsiz makyaj" },
+  { id:225, kat:"Go'zallik va Makiyaj",en:"editorial graphic eye",                     uz:"editorial grafik ko'z" },
+  { id:226, kat:"Go'zallik va Makiyaj",en:"wet-look sleek hair",                       uz:"nam ko'rinishli silliq soch" },
+  { id:227, kat:"Go'zallik va Makiyaj",en:"diffused blush placement",                  uz:"diffuz qizarib pardozlanish" },
+  { id:228, kat:"Go'zallik va Makiyaj",en:"monochromatic makeup look",                 uz:"monoxromatik makyaj ko'rinishi" },
+  { id:229, kat:"Go'zallik va Makiyaj",en:"dewy glass skin",                           uz:"shudringli shisha teri" },
+  { id:230, kat:"Go'zallik va Makiyaj",en:"sculpted cheekbone highlight",              uz:"ishlangan yonoq ko'tarilishi" },
+  { id:231, kat:"Go'zallik va Makiyaj",en:"smoky eye editorial drama",                 uz:"smoky ko'z editorial dramasi" },
+  { id:232, kat:"Go'zallik va Makiyaj",en:"lip liner overdrawn precision",             uz:"labdan tashqariga chiqarilgan lip liner" },
+  { id:233, kat:"Go'zallik va Makiyaj",en:"bleached brow futurist",                    uz:"oqartirilgan qosh futurizmi" },
+  { id:234, kat:"Go'zallik va Makiyaj",en:"face gems rhinestone art",                  uz:"yuzga rhinestone kristallar" },
+  { id:235, kat:"Go'zallik va Makiyaj",en:"skin tint sheer coverage",                  uz:"teri tinti shaffof qoplama" },
+
+  // ── KIYIM VA MODA (20) ───────────────────────────────────────────
+  { id:236, kat:"Kiyim va Moda",       en:"structured blazer tailoring",               uz:"tuzilgan blazer tikuv ishi" },
+  { id:237, kat:"Kiyim va Moda",       en:"flared wide-leg trousers",                  uz:"kengaygan keng oyoqli shim" },
+  { id:238, kat:"Kiyim va Moda",       en:"asymmetric neckline cutout",                uz:"assimetrik bo'yinbog' kesimi" },
+  { id:239, kat:"Kiyim va Moda",       en:"oversized silhouette drape",                uz:"katta o'lchamli siluet osiltirma" },
+  { id:240, kat:"Kiyim va Moda",       en:"corseted waist definition",                 uz:"korset bel ta'rifi" },
+  { id:241, kat:"Kiyim va Moda",       en:"sheer overlay transparency",                uz:"shaffof ustki qatlam" },
+  { id:242, kat:"Kiyim va Moda",       en:"sculptural shoulder pad architecture",      uz:"haykaltaroshlik yelka prokladkasi" },
+  { id:243, kat:"Kiyim va Moda",       en:"distressed denim finish",                   uz:"yirtilgan denim pardoz" },
+  { id:244, kat:"Kiyim va Moda",       en:"draped bias cut flow",                      uz:"qiyshiq kesish oqishi" },
+  { id:245, kat:"Kiyim va Moda",       en:"power suit executive confidence",           uz:"kuchli kostyum ijroiya ishonchi" },
+  { id:246, kat:"Kiyim va Moda",       en:"slip dress minimalism",                     uz:"slip ko'ylak minimalizmii" },
+  { id:247, kat:"Kiyim va Moda",       en:"column silhouette gown",                    uz:"ustun siluetli ko'ylak" },
+  { id:248, kat:"Kiyim va Moda",       en:"crop top with high waist pairing",          uz:"crop top va yuqori bel kombinatsiyasi" },
+  { id:249, kat:"Kiyim va Moda",       en:"pleated midi skirt movement",               uz:"burmali midi yubka harakati" },
+  { id:250, kat:"Kiyim va Moda",       en:"trench coat cinematic silhouette",          uz:"trench palto sinematik silueti" },
+  { id:251, kat:"Kiyim va Moda",       en:"leather moto jacket texture",               uz:"charm moto kurtka teksturasi" },
+  { id:252, kat:"Kiyim va Moda",       en:"knit sweater cozy texture",                 uz:"to'qima sviter qulay teksturasi" },
+  { id:253, kat:"Kiyim va Moda",       en:"silk slip dress fluidity",                  uz:"ipak slip ko'ylak suyuqligi" },
+  { id:254, kat:"Kiyim va Moda",       en:"utility cargo pocket detailing",            uz:"amaliy yukxalta cho'ntak detali" },
+  { id:255, kat:"Kiyim va Moda",       en:"micro mini dress statement",                uz:"kichik mini ko'ylak bayonoti" },
+
+  // ── AKSESUAR VA POYABZAL (15) ────────────────────────────────────
+  { id:256, kat:"Aksesuar",            en:"structured leather handbag",                uz:"tuzilgan charm qo'l sumkasi" },
+  { id:257, kat:"Aksesuar",            en:"silver hardware buckle detail",             uz:"kumush armatura to'g'nag'ich detali" },
+  { id:258, kat:"Aksesuar",            en:"pointed-toe stiletto heel",                 uz:"uchi o'tkir stiletto poshnali" },
+  { id:259, kat:"Aksesuar",            en:"chunky platform sneaker",                   uz:"qalin platformali krossovka" },
+  { id:260, kat:"Aksesuar",            en:"layered chain necklace",                    uz:"qatlamli zanjir marjonbandi" },
+  { id:261, kat:"Aksesuar",            en:"sculptural statement earrings",             uz:"haykaltaroshlik zargarlik buyum" },
+  { id:262, kat:"Aksesuar",            en:"oversized shield sunglasses",               uz:"katta qalqon quyosh ko'zoynagi" },
+  { id:263, kat:"Aksesuar",            en:"wrap-around ankle boots",                   uz:"to'pig'ini o'rab oluvchi etik" },
+  { id:264, kat:"Aksesuar",            en:"micro mini bag charm",                      uz:"mikro mini sumka bezagi" },
+  { id:265, kat:"Aksesuar",            en:"pearl and diamond cluster ring",            uz:"marvarid va olmos guruhi uzugi" },
+  { id:266, kat:"Aksesuar",            en:"woven straw basket bag",                    uz:"to'qilgan somon savatcha sumka" },
+  { id:267, kat:"Aksesuar",            en:"metallic claw nail sculpt",                 uz:"metall tirnoq haykali" },
+  { id:268, kat:"Aksesuar",            en:"silk neck scarf styling",                   uz:"ipak bo'yin sholi uslublash" },
+  { id:269, kat:"Aksesuar",            en:"cap-toe ballerina flat",                    uz:"uchi qopqoqli balerina poyabzal" },
+  { id:270, kat:"Aksesuar",            en:"visor futuristic sunglasses",               uz:"vizor futuristik quyosh ko'zoynagi" },
+
+  // ── UGC VA KONTENT (15) ──────────────────────────────────────────
+  { id:271, kat:"UGC va Kontent",      en:"authentic unboxing reveal",                 uz:"autentik qadoqdan ochish ko'rinishi" },
+  { id:272, kat:"UGC va Kontent",      en:"genuine personal recommendation",           uz:"haqiqiy shaxsiy tavsiya" },
+  { id:273, kat:"UGC va Kontent",      en:"social proof testimonial",                  uz:"ijtimoiy isbod guvohlik" },
+  { id:274, kat:"UGC va Kontent",      en:"relatable everyday moment",                 uz:"taalluqli kundalik moment" },
+  { id:275, kat:"UGC va Kontent",      en:"product in-use demonstration",              uz:"ishlatilayotgan mahsulot namoyishi" },
+  { id:276, kat:"UGC va Kontent",      en:"before-and-after transformation",           uz:"oldin va keyin transformatsiya" },
+  { id:277, kat:"UGC va Kontent",      en:"get-ready-with-me format",                  uz:"men bilan tayyorlan formati" },
+  { id:278, kat:"UGC va Kontent",      en:"outfit-of-the-day (OOTD)",                  uz:"kunning kiyimi (OOTD)" },
+  { id:279, kat:"UGC va Kontent",      en:"niche-aware humor",                         uz:"niche-dan xabardor hazil" },
+  { id:280, kat:"UGC va Kontent",      en:"warm non-pushy closing line",               uz:"issiq majbur qilmaydigan yakunlovchi so'z" },
+  { id:281, kat:"UGC va Kontent",      en:"honest observation not sales pitch",        uz:"savdo emas, halol kuzatuv" },
+  { id:282, kat:"UGC va Kontent",      en:"morning routine integration",               uz:"ertalabki rutin integratsiyasi" },
+  { id:283, kat:"UGC va Kontent",      en:"lifestyle authenticity cue",                uz:"hayot tarzi autentiklik belgisi" },
+  { id:284, kat:"UGC va Kontent",      en:"haul video style",                          uz:"haul video uslubi" },
+  { id:285, kat:"UGC va Kontent",      en:"try-on fashion review",                     uz:"kiyib ko'rish moda sharhi" },
+
+  // ── SINEMATIK TERMINLAR (15) ─────────────────────────────────────
+  { id:286, kat:"Sinematik Terminlar", en:"anamorphic lens flare",                     uz:"anamorfik linza yarqilashi" },
+  { id:287, kat:"Sinematik Terminlar", en:"practical lighting source",                 uz:"amaliy yorug'lik manbai" },
+  { id:288, kat:"Sinematik Terminlar", en:"motivated lighting",                        uz:"asoslangan yoritish" },
+  { id:289, kat:"Sinematik Terminlar", en:"cross-processing effect",                   uz:"o'zaro qayta ishlash effekti" },
+  { id:290, kat:"Sinematik Terminlar", en:"chromatic aberration style",                uz:"xromatik aberratsiya uslubi" },
+  { id:291, kat:"Sinematik Terminlar", en:"halation glow effect",                      uz:"galatsiya porlash effekti" },
+  { id:292, kat:"Sinematik Terminlar", en:"diffusion filter softness",                 uz:"diffuzion filtr yumshoqligi" },
+  { id:293, kat:"Sinematik Terminlar", en:"film stock emulation",                      uz:"film zaxirasi emulyatsiyasi" },
+  { id:294, kat:"Sinematik Terminlar", en:"color temperature contrast",                uz:"rang harorati kontrasti" },
+  { id:295, kat:"Sinematik Terminlar", en:"tonal mapping precision",                   uz:"tonal xaritalash aniqligi" },
+  { id:296, kat:"Sinematik Terminlar", en:"visual storytelling beat",                  uz:"vizual hikoya zarbi" },
+  { id:297, kat:"Sinematik Terminlar", en:"mise en scene composition",                 uz:"mise en scène kompozitsiyasi" },
+  { id:298, kat:"Sinematik Terminlar", en:"push processing grain",                     uz:"itarib qayta ishlash donasi" },
+  { id:299, kat:"Sinematik Terminlar", en:"high dynamic range capture",                uz:"yuqori dinamik diapazon tasvirlash" },
+  { id:300, kat:"Sinematik Terminlar", en:"narrative arc compression",                 uz:"rivoyat yoyi siqilishi" },
+
+  // ── BRAND VA MARKETING (15) ──────────────────────────────────────
+  { id:301, kat:"Brand va Marketing",  en:"brand DNA consistency",                     uz:"brend DNK izchilligi" },
+  { id:302, kat:"Brand va Marketing",  en:"visual identity signature",                 uz:"vizual identifikatsiya imzosi" },
+  { id:303, kat:"Brand va Marketing",  en:"campaign hero image",                       uz:"kampaniya qahramon tasviri" },
+  { id:304, kat:"Brand va Marketing",  en:"conversion-optimized creative",             uz:"konversiya-optimallashtrilgan ijod" },
+  { id:305, kat:"Brand va Marketing",  en:"emotional brand touchpoint",                uz:"hissiy brend aloqa nuqtasi" },
+  { id:306, kat:"Brand va Marketing",  en:"luxury brand positioning",                  uz:"hashamat brend pozitsionlash" },
+  { id:307, kat:"Brand va Marketing",  en:"aspirational lifestyle visual",             uz:"intilish hayot tarzi vizuali" },
+  { id:308, kat:"Brand va Marketing",  en:"product storytelling narrative",            uz:"mahsulot hikoya rivoyati" },
+  { id:309, kat:"Brand va Marketing",  en:"cohesive content strategy",                 uz:"izchil kontent strategiyasi" },
+  { id:310, kat:"Brand va Marketing",  en:"authentic brand voice",                     uz:"autentik brend ovozi" },
+  { id:311, kat:"Brand va Marketing",  en:"hero product moment",                       uz:"qahramon mahsulot momenti" },
+  { id:312, kat:"Brand va Marketing",  en:"scroll-stopping visual hook",               uz:"aylanishni to'xtatuvchi vizual hook" },
+  { id:313, kat:"Brand va Marketing",  en:"aspirational yet attainable aesthetic",     uz:"intilishli, lekin erishiladigan estetika" },
+  { id:314, kat:"Brand va Marketing",  en:"cultural relevance visual cue",             uz:"madaniy taalluqli vizual belgi" },
+  { id:315, kat:"Brand va Marketing",  en:"lifestyle brand integration",               uz:"hayot tarzi brend integratsiyasi" },
+
+  // ── AI PROMPT TERMINLAR (15) ─────────────────────────────────────
+  { id:316, kat:"AI Prompt Terminlar", en:"subject-action-setting-mood",               uz:"mavzu-harakat-muhit-kayfiyat" },
+  { id:317, kat:"AI Prompt Terminlar", en:"reference image style match",               uz:"ma'lumotnoma rasmiga uslub mosligi" },
+  { id:318, kat:"AI Prompt Terminlar", en:"seed reproducibility",                      uz:"seed takrorlanuvchanligi" },
+  { id:319, kat:"AI Prompt Terminlar", en:"negative prompt exclusion",                 uz:"salbiy prompt chiqarib tashlash" },
+  { id:320, kat:"AI Prompt Terminlar", en:"weighted attention term",                   uz:"og'irlikli e'tibor atamasi" },
+  { id:321, kat:"AI Prompt Terminlar", en:"style token injection",                     uz:"uslub token kiritish" },
+  { id:322, kat:"AI Prompt Terminlar", en:"iterative refinement cycle",                uz:"iterativ takomillashtirish sikli" },
+  { id:323, kat:"AI Prompt Terminlar", en:"prompt chaining technique",                 uz:"prompt zanjirlash texnikasi" },
+  { id:324, kat:"AI Prompt Terminlar", en:"multi-shot storyboard prompt",              uz:"ko'p kadrli storyboard prompt" },
+  { id:325, kat:"AI Prompt Terminlar", en:"cinematic aspect ratio 9:16",               uz:"sinematik nisbat 9:16" },
+  { id:326, kat:"AI Prompt Terminlar", en:"omni reference consistency",                uz:"omni ma'lumotnoma izchilligi" },
+  { id:327, kat:"AI Prompt Terminlar", en:"style reference visual match",              uz:"uslub ma'lumotnoması vizual mosligi" },
+  { id:328, kat:"AI Prompt Terminlar", en:"quality tag enhancement",                   uz:"sifat tegi kuchaytirish" },
+  { id:329, kat:"AI Prompt Terminlar", en:"lighting descriptor precision",             uz:"yorug'lik tavsifi aniqligi" },
+  { id:330, kat:"AI Prompt Terminlar", en:"emotion-driven scene direction",            uz:"hissiyot boshqargan sahna yo'nalishi" },
+
+  // ── MUHIT VA LOKATSIYA (20) ──────────────────────────────────────
+  { id:331, kat:"Muhit va Lokatsiya",  en:"cobblestone European street",               uz:"Evropa tosh ko'chasi" },
+  { id:332, kat:"Muhit va Lokatsiya",  en:"minimalist white studio",                   uz:"minimalist oq studiya" },
+  { id:333, kat:"Muhit va Lokatsiya",  en:"rooftop city panorama",                     uz:"tom ustidan shahar panoramasi" },
+  { id:334, kat:"Muhit va Lokatsiya",  en:"vintage Parisian café interior",            uz:"vintage Parij kafe interyeri" },
+  { id:335, kat:"Muhit va Lokatsiya",  en:"modern glass skyscraper facade",            uz:"zamonaviy shisha osmono'par fasadi" },
+  { id:336, kat:"Muhit va Lokatsiya",  en:"lush botanical greenhouse",                 uz:"yashil botanika issiqxonasi" },
+  { id:337, kat:"Muhit va Lokatsiya",  en:"industrial warehouse space",                uz:"sanoat ombor maydoni" },
+  { id:338, kat:"Muhit va Lokatsiya",  en:"sunlit sandy beach dunes",                  uz:"quyoshli qumloq duna" },
+  { id:339, kat:"Muhit va Lokatsiya",  en:"art museum marble corridor",                uz:"san'at muzeyi marmar koridori" },
+  { id:340, kat:"Muhit va Lokatsiya",  en:"neon-lit night market alley",               uz:"neon yoritilgan tungi bozor yo'li" },
+  { id:341, kat:"Muhit va Lokatsiya",  en:"mountain misty valley vista",               uz:"tog' tumanli vodiy manzarasi" },
+  { id:342, kat:"Muhit va Lokatsiya",  en:"luxury hotel lobby grandeur",               uz:"hashamat mehmonxona foye ulug'vorligi" },
+  { id:343, kat:"Muhit va Lokatsiya",  en:"poolside cabana setting",                   uz:"basseyn yonidagi kabaña muhiti" },
+  { id:344, kat:"Muhit va Lokatsiya",  en:"backstage fashion show chaos",              uz:"moda shousi sahna ortidagi tartibsizlik" },
+  { id:345, kat:"Muhit va Lokatsiya",  en:"minimalist Japanese interiors",             uz:"minimalist Yapon interyerlari" },
+  { id:346, kat:"Muhit va Lokatsiya",  en:"golden wheat field horizon",                uz:"oltin bug'doy dala ufqi" },
+  { id:347, kat:"Muhit va Lokatsiya",  en:"abandoned brutalist architecture",          uz:"tashlandiq brutalist arxitektura" },
+  { id:348, kat:"Muhit va Lokatsiya",  en:"desert salt flat expanse",                  uz:"cho'l tuz tekisligi kengligi" },
+  { id:349, kat:"Muhit va Lokatsiya",  en:"Tokyo neon street night",                   uz:"Tokio neon ko'chasi tungi" },
+  { id:350, kat:"Muhit va Lokatsiya",  en:"greenhouse soft botanical light",           uz:"issiqxona yumshoq botanik yorug'lik" },
+
+  // ── MODADA TANA VA POZA (15) ─────────────────────────────────────
+  { id:351, kat:"Tana va Poza",        en:"power pose confidence",                     uz:"kuchli poza ishonchi" },
+  { id:352, kat:"Tana va Poza",        en:"contrapposto weight shift",                 uz:"kontrapposto og'irlik siljishi" },
+  { id:353, kat:"Tana va Poza",        en:"S-curve body line",                         uz:"S-egri tana chizig'i" },
+  { id:354, kat:"Tana va Poza",        en:"candid movement mid-stride",                uz:"spontan harakat qadam o'rtasida" },
+  { id:355, kat:"Tana va Poza",        en:"arms akimbo stance",                        uz:"qo'llar biqinda turuq" },
+  { id:356, kat:"Tana va Poza",        en:"subtle weight on one hip",                  uz:"bir kalçaga nozik og'irlik" },
+  { id:357, kat:"Tana va Poza",        en:"chin tilt upward confidence",               uz:"iyakni yuqoriga ko'tarish ishonchi" },
+  { id:358, kat:"Tana va Poza",        en:"hand on collarbone elegance",               uz:"o'mrovga qo'l nafisligi" },
+  { id:359, kat:"Tana va Poza",        en:"turned-back glance drama",                  uz:"orqaga burilgan nazar dramasi" },
+  { id:360, kat:"Tana va Poza",        en:"runway catwalk walk precision",             uz:"podium yurish aniqligi" },
+  { id:361, kat:"Tana va Poza",        en:"over-shoulder lookback pose",               uz:"yelka ustidan orqaga qarash pozasi" },
+  { id:362, kat:"Tana va Poza",        en:"crossed arms editorial tension",            uz:"qo'llarni kesishtirib editorial keskinlik" },
+  { id:363, kat:"Tana va Poza",        en:"hands in pocket casual chic",               uz:"cho'ntakka qo'l tasodifiy chic" },
+  { id:364, kat:"Tana va Poza",        en:"seated floor-level intimacy",               uz:"polda o'tirgan intim yaqinlik" },
+  { id:365, kat:"Tana va Poza",        en:"mid-air jump dynamic energy",               uz:"havoda sakrash dinamik energiya" },
+
+  // ── EMOTSIYA IFODALARI (15) ──────────────────────────────────────
+  { id:366, kat:"Emotsiya Ifodalari",  en:"micro-expression authenticity",             uz:"mikro-ifoda autentikligi" },
+  { id:367, kat:"Emotsiya Ifodalari",  en:"thousand-yard stare depth",                 uz:"ming yardlik qarashdagi chuqurlik" },
+  { id:368, kat:"Emotsiya Ifodalari",  en:"spontaneous laughter capture",              uz:"spontan kulgini tasvirlash" },
+  { id:369, kat:"Emotsiya Ifodalari",  en:"soft defiant gaze",                         uz:"yumshoq jur'atli nazar" },
+  { id:370, kat:"Emotsiya Ifodalari",  en:"melancholic reverie look",                  uz:"melanxolik xayolparast ko'rinish" },
+  { id:371, kat:"Emotsiya Ifodalari",  en:"fierce editorial stare",                    uz:"shiddatli editorial qarashy" },
+  { id:372, kat:"Emotsiya Ifodalari",  en:"tender intimate connection",                uz:"mayin intim aloqa" },
+  { id:373, kat:"Emotsiya Ifodalari",  en:"quiet interior monologue",                  uz:"sokin ichki monolog" },
+  { id:374, kat:"Emotsiya Ifodalari",  en:"electric charged presence",                 uz:"elektr zaryadlangan mavjudlik" },
+  { id:375, kat:"Emotsiya Ifodalari",  en:"effortless natural smile",                  uz:"harakatsiz tabiiy tabassum" },
+  { id:376, kat:"Emotsiya Ifodalari",  en:"controlled vulnerability",                  uz:"nazorat ostidagi zaiflik" },
+  { id:377, kat:"Emotsiya Ifodalari",  en:"powerful silent authority",                 uz:"kuchli jimjit vakorat" },
+  { id:378, kat:"Emotsiya Ifodalari",  en:"playful wit in expression",                 uz:"ifodada o'ynoqi zehn" },
+  { id:379, kat:"Emotsiya Ifodalari",  en:"nostalgic longing gaze",                    uz:"nostalgik sog'inch ko'z qarashy" },
+  { id:380, kat:"Emotsiya Ifodalari",  en:"transcendent calm presence",                uz:"ustun sokin mavjudlik" },
+
+  // ── ❌ TAQIQLANGAN SO'ZLAR (20) ──────────────────────────────────
+  { id:381, kat:"❌ Taqiqlangan",       en:"glowing skin",                              uz:"porlaydigan teri — AI plastik ko'rinish" },
+  { id:382, kat:"❌ Taqiqlangan",       en:"perfect skin",                              uz:"mukammal teri — hayotiy emas" },
+  { id:383, kat:"❌ Taqiqlangan",       en:"glass skin",                                uz:"shisha teri — sun'iy ko'rinish" },
+  { id:384, kat:"❌ Taqiqlangan",       en:"airbrushed",                                uz:"airbrush — haddan tashqari tekislik" },
+  { id:385, kat:"❌ Taqiqlangan",       en:"plastic texture",                           uz:"plastik tekstura — sun'iy material" },
+  { id:386, kat:"❌ Taqiqlangan",       en:"porcelain",                                 uz:"porselan — sun'iy teri toni" },
+  { id:387, kat:"❌ Taqiqlangan",       en:"ultra-smooth",                              uz:"ultra-silliq — hayotiy emas" },
+  { id:388, kat:"❌ Taqiqlangan",       en:"overly retouched",                          uz:"haddan oshiq retushan" },
+  { id:389, kat:"❌ Taqiqlangan",       en:"CGI-like",                                  uz:"CGI kabi ko'rinish" },
+  { id:390, kat:"❌ Taqiqlangan",       en:"artificial reflections",                    uz:"sun'iy akslari" },
+  { id:391, kat:"❌ Taqiqlangan",       en:"unrealistic plastic",                       uz:"hayotiy bo'lmagan plastik" },
+  { id:392, kat:"❌ Taqiqlangan",       en:"glossy filter",                             uz:"parlamoq filtr" },
+  { id:393, kat:"❌ Taqiqlangan",       en:"futuristic neon lighting",                  uz:"futuristik neon yoritish" },
+  { id:394, kat:"❌ Taqiqlangan",       en:"overly saturated colors",                   uz:"haddan tashqari to'yingan ranglar" },
+  { id:395, kat:"❌ Taqiqlangan",       en:"HDR overprocessed",                         uz:"haddan oshiq HDR qayta ishlash" },
+  { id:396, kat:"❌ Taqiqlangan",       en:"no artificial reflections",                 uz:"sun'iy akslarsiz (salbiy) — AI standart" },
+  { id:397, kat:"❌ Taqiqlangan",       en:"no unrealistic plastic texture",            uz:"hayotiy bo'lmagan plastiksiz — standart" },
+  { id:398, kat:"❌ Taqiqlangan",       en:"no glossy filters",                         uz:"parlamoq filtrsiz — standart" },
+  { id:399, kat:"❌ Taqiqlangan",       en:"over-stylized fantasy render",              uz:"haddan oshiq fantaziya rendering" },
+  { id:400, kat:"❌ Taqiqlangan",       en:"symmetrical uncanny valley face",           uz:"simmetrik uncanny valley yuzi" },
+];
+
+
+const KATEGORIYALAR = [...new Set(LUGAT.map(s=>s.kat))];
+let activeKat = 'Hammasi';
+let viewMode = 'grid';
+let copiedId = null;
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+function h(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ── LOCK ── */
+function tryLugatUnlock(){
+  const inp = document.getElementById('lugat-inp');
+  const err = document.getElementById('lugat-err');
+  const box = document.getElementById('lock-box');
+  if(inp.value===LUGAT_PAROL){
+    document.getElementById('lock-screen').style.display='none';
+    document.getElementById('app').style.display='flex';
+    initApp();
+    showToast('Lu\'g\'at ochildi! 📖');
+  } else {
+    err.classList.add('show');
+    box.classList.add('l-shake');
+    inp.value='';
+    setTimeout(()=>{err.classList.remove('show');box.classList.remove('l-shake')},1300);
+    inp.focus();
+  }
+}
+document.getElementById('lugat-inp').addEventListener('keydown',e=>{if(e.key==='Enter')tryLugatUnlock()});
+
+/* ── INIT ── */
+function initApp(){
+  const filters = document.getElementById('filters');
+  const kats = ['Hammasi',...KATEGORIYALAR];
+  filters.innerHTML = kats.map(k=>{
+    const cnt = k==='Hammasi' ? LUGAT.length : LUGAT.filter(s=>s.kat===k).length;
+    return `<button class="fpill${k===activeKat?' on':''}${k.includes('❌')?' taqiq':''}" onclick="setKat('${k.replace(/'/g,"\\'")}')">${h(k)} (${cnt})</button>`;
+  }).join('');
+  renderResults();
+}
+
+function setKat(k){ activeKat=k; initApp(); }
+function setView(v){
+  viewMode=v;
+  document.getElementById('vbtn-grid').classList.toggle('on',v==='grid');
+  document.getElementById('vbtn-list').classList.toggle('on',v==='list');
+  document.getElementById('grid-view').style.display=v==='grid'?'grid':'none';
+  document.getElementById('list-view').style.display=v==='list'?'block':'none';
+  renderResults();
+}
+
+function getFiltered(){
+  const q = (document.getElementById('search')||{}).value||'';
+  return LUGAT.filter(s=>{
+    if(activeKat!=='Hammasi' && s.kat!==activeKat) return false;
+    if(!q.trim()) return true;
+    const lq=q.toLowerCase();
+    return s.en.toLowerCase().includes(lq)||s.uz.toLowerCase().includes(lq);
+  });
+}
+
+function copyItem(id, en){
+  navigator.clipboard.writeText(en).catch(()=>{});
+  copiedId=id;
+  showToast('Nusxalandi!');
+  setTimeout(()=>{copiedId=null;renderResults();},1800);
+  renderResults();
+}
+
+function renderResults(){
+  const filtered = getFiltered();
+  const q = (document.getElementById('search')||{}).value||'';
+  document.getElementById('result-count').textContent = filtered.length+' ta natija';
+  document.getElementById('stats-txt').textContent = filtered.length+' ta so\'z'+(q?' · "'+q+'" uchun':'')+(activeKat!=='Hammasi'?' · '+activeKat:'');
+
+  const isEmpty = filtered.length===0;
+  document.getElementById('empty').style.display = isEmpty?'block':'none';
+
+  if(viewMode==='grid'){
+    document.getElementById('grid-view').innerHTML = filtered.map(s=>`
+      <div class="g-card${s.kat.includes('❌')?' tq':''}${copiedId===s.id?' copied':''}"
+        onclick="copyItem(${s.id},'${h(s.en).replace(/'/g,"\\'")}')">
+        <div class="g-en">${h(s.en)}</div>
+        <div class="g-uz">${h(s.uz)}</div>
+        ${activeKat==='Hammasi'?`<div class="g-kat">${h(s.kat)}</div>`:''}
+      </div>
+    `).join('');
+  } else {
+    document.getElementById('list-view').innerHTML = filtered.map(s=>`
+      <div class="l-row${s.kat.includes('❌')?' tq':''}"
+        onclick="copyItem(${s.id},'${h(s.en).replace(/'/g,"\\'")}')">
+        <span class="l-rn">${String(s.id).padStart(3,'0')}</span>
+        <span class="l-en">${h(s.en)}${copiedId===s.id?' ✓':''}</span>
+        <span class="l-uz">${h(s.uz)}</span>
+        ${activeKat==='Hammasi'?`<span class="l-lkat">${h(s.kat)}</span>`:''}
+      </div>
+    `).join('');
+  }
+}
+</script>
+</body>
+</html>
